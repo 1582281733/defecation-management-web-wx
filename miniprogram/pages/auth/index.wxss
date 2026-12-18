@@ -1,0 +1,94 @@
+.auth-page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 0 40rpx 60rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mark {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.mark-dot {
+  border-radius: 50%;
+}
+
+.mark-1 {
+  width: 28rpx;
+  height: 28rpx;
+  margin-top: 24rpx;
+  background: #e7c48a;
+}
+
+.mark-2 {
+  width: 56rpx;
+  height: 56rpx;
+  background: #e25b3a;
+}
+
+.mark-3 {
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 28rpx;
+  background: #7eae98;
+}
+
+.brand {
+  display: block;
+  font-family: Georgia, "Songti SC", "Noto Serif SC", serif;
+  font-size: 112rpx;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: #241910;
+}
+
+.lede {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  color: #6d5c4e;
+}
+
+.segment {
+  display: flex;
+  margin: 44rpx 0 32rpx;
+  padding: 8rpx;
+  background: rgba(36, 25, 16, 0.05);
+  border-radius: 999rpx;
+}
+
+.seg-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  color: #8a7464;
+  font-size: 30rpx;
+}
+
+.seg-btn.active {
+  background: #ffffff;
+  color: #241910;
+  font-weight: 600;
+  box-shadow: 0 12rpx 32rpx rgba(36, 25, 16, 0.06);
+}
+
+.form {
+  margin-top: 8rpx;
+}
+
+.fine {
+  display: block;
+  margin-top: 28rpx;
+  text-align: center;
+  color: #8a7464;
+  font-size: 24rpx;
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "粑粑搭子",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "notice": "/components/notice/index"
+  }
+}

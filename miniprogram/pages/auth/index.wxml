@@ -1,0 +1,33 @@
+<view class="atmosphere"></view>
+<view class="auth-page">
+  <view class="mark">
+    <view class="mark-dot mark-1"></view>
+    <view class="mark-dot mark-2"></view>
+    <view class="mark-dot mark-3"></view>
+  </view>
+  <text class="brand">粑粑搭子</text>
+  <text class="lede">规律排便，守护肛门健康。</text>
+
+  <view class="segment">
+    <view class="seg-btn {{mode === 'login' ? 'active' : ''}}" bindtap="onLoginMode">登录</view>
+    <view class="seg-btn {{mode === 'register' ? 'active' : ''}}" bindtap="onRegisterMode">注册</view>
+  </view>
+
+  <view class="form">
+    <view class="field">
+      <text class="field-label">用户名</text>
+      <input class="field-input" value="{{username}}" maxlength="20" placeholder="2 到 20 位" bindinput="onUsernameInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input class="field-input" password="{{true}}" value="{{password}}" maxlength="32" placeholder="至少 6 位" bindinput="onPasswordInput" />
+    </view>
+    <view class="field" wx:if="{{mode === 'register'}}">
+      <text class="field-label">确认密码</text>
+      <input class="field-input" password="{{true}}" value="{{confirm}}" maxlength="32" placeholder="再输入一次" bindinput="onConfirmInput" />
+    </view>
+    <text class="form-error">{{error}}</text>
+    <button class="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">{{mode === 'register' ? '创建账号' : '进入粑粑搭子'}}</button>
+  </view>
+  <text class="fine">记录只留在你的账号里</text>
+</view>

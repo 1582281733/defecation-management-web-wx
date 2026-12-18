@@ -1,0 +1,95 @@
+<view class="atmosphere"></view>
+<notice id="notice"></notice>
+<view class="page">
+  <block wx:if="{{ready}}">
+    <view class="profile">
+      <view class="avatar">{{initial}}</view>
+      <view class="profile-text">
+        <text class="eyebrow">我的节律</text>
+        <text class="profile-name">{{username}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">通知提醒</text>
+      <text class="copy">打开小程序时，到点会在页面顶部弹出提醒；当时没打开的话，下次进来会补上。</text>
+      <button class="ghost" bindtap="onCheckReminders">立即检查提醒</button>
+    </view>
+
+    <view class="card">
+      <text class="card-title">便后提醒</text>
+      <text class="copy">默认在结束 24 小时和 36 小时后提醒。若在第一次前提前排便，两次都取消；若在两次之间排便，只取消第二次。</text>
+
+      <view class="offset">
+        <text class="offset-label">第一次</text>
+        <view class="pair">
+          <view class="stepper">
+            <view class="stepper-btn" data-key="firstHours" data-delta="-1" bindtap="onStep">−</view>
+            <input class="stepper-input" type="number" value="{{firstHours}}" data-key="firstHours" bindinput="onNumberInput" />
+            <view class="stepper-btn" data-key="firstHours" data-delta="1" bindtap="onStep">+</view>
+            <text class="stepper-unit">小时</text>
+          </view>
+          <view class="stepper">
+            <view class="stepper-btn" data-key="firstMins" data-delta="-1" bindtap="onStep">−</view>
+            <input class="stepper-input" type="number" value="{{firstMins}}" data-key="firstMins" bindinput="onNumberInput" />
+            <view class="stepper-btn" data-key="firstMins" data-delta="1" bindtap="onStep">+</view>
+            <text class="stepper-unit">分钟</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="offset">
+        <text class="offset-label">第二次</text>
+        <view class="pair">
+          <view class="stepper">
+            <view class="stepper-btn" data-key="secondHours" data-delta="-1" bindtap="onStep">−</view>
+            <input class="stepper-input" type="number" value="{{secondHours}}" data-key="secondHours" bindinput="onNumberInput" />
+            <view class="stepper-btn" data-key="secondHours" data-delta="1" bindtap="onStep">+</view>
+            <text class="stepper-unit">小时</text>
+          </view>
+          <view class="stepper">
+            <view class="stepper-btn" data-key="secondMins" data-delta="-1" bindtap="onStep">−</view>
+            <input class="stepper-input" type="number" value="{{secondMins}}" data-key="secondMins" bindinput="onNumberInput" />
+            <view class="stepper-btn" data-key="secondMins" data-delta="1" bindtap="onStep">+</view>
+            <text class="stepper-unit">分钟</text>
+          </view>
+        </view>
+      </view>
+
+      <text class="preview">{{preview}}</text>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="card-title row-title">定时排便</text>
+        <view class="switch {{scheduleEnabled ? 'on' : ''}}" bindtap="onToggleSchedule">
+          <view class="switch-knob"></view>
+        </view>
+      </view>
+      <text class="copy">到了固定时间就在页面顶部提醒。每天只提醒一次。当时没打开小程序的话，下次进来会补上。</text>
+      <picker mode="time" value="{{scheduleTime}}" bindchange="onTimeChange">
+        <view class="field time-field">
+          <text class="field-label">时间</text>
+          <view class="time-picker">
+            <text class="time-value">{{scheduleTime}}</text>
+            <text class="picker-hint">选择时间</text>
+          </view>
+        </view>
+      </picker>
+    </view>
+
+    <text class="form-error">{{error}}</text>
+    <button class="primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">保存设置</button>
+    <button class="text-btn" bindtap="onLogout">退出登录</button>
+  </block>
+
+  <view class="state-box" wx:elif="{{loading}}">
+    <text class="loading-text">正在读取你的习惯…</text>
+  </view>
+
+  <view class="state-box" wx:else>
+    <text class="empty-title">暂时没有连上</text>
+    <text class="empty-text">{{loadError || '请稍后再试'}}</text>
+    <button class="primary retry-btn" bindtap="reload">重试</button>
+  </view>
+</view>

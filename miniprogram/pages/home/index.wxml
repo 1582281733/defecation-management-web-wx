@@ -1,0 +1,84 @@
+<view class="atmosphere"></view>
+<notice id="notice"></notice>
+<view class="page">
+  <block wx:if="{{ready}}">
+    <view class="top">
+      <view class="top-text">
+        <text class="eyebrow">{{dateLabel}}</text>
+        <text class="title">{{greeting}}，{{username}}</text>
+      </view>
+      <view class="seal">律</view>
+    </view>
+    <text class="summary">{{summary}}</text>
+
+    <view class="card hero" wx:if="{{!current.ongoing}}">
+      <view class="go-button" bindtap="onStart">
+        <text class="go-main">开始</text>
+        <text class="go-sub">排便</text>
+      </view>
+      <text class="hint">点一下开始计时。结束之后，开始和结束时间会留在下面。</text>
+    </view>
+
+    <view class="card hero" wx:else>
+      <text class="eyebrow">正在记录</text>
+      <text class="timer">{{timerText}}</text>
+      <view class="progress">
+        <view class="progress-bar" style="width: {{progress}}%;"></view>
+      </view>
+      <view class="go-button end" bindtap="onEnd">
+        <text class="go-main">结束</text>
+        <text class="go-sub">排便</text>
+      </view>
+      <text class="hint">到 60:00 还没点结束，会按开始后 60 分钟自动记下。</text>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">排便记录</text>
+    </view>
+    <view class="card records">
+      <block wx:if="{{groups.length}}">
+        <view class="day" wx:for="{{groups}}" wx:key="day" wx:for-item="group">
+          <view class="day-head">
+            <text class="day-title">{{group.title}}</text>
+            <text class="day-count">{{group.items.length}} 次</text>
+          </view>
+          <view class="record" wx:for="{{group.items}}" wx:key="id" wx:for-item="record">
+            <view class="record-times">
+              <view class="time-row">
+                <text class="time-val">{{record.startClock}}</text>
+                <text class="time-label">开始</text>
+              </view>
+              <view class="time-row">
+                <text class="time-val">{{record.endClock}}</text>
+                <text class="time-label">结束</text>
+              </view>
+            </view>
+            <view class="record-side">
+              <text class="duration">{{record.durationText}}</text>
+              <text class="badge {{record.auto ? 'auto' : ''}}">{{record.auto ? '自动结束' : '已完成'}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="empty" wx:else>
+        <view class="stones">
+          <view class="stone stone-1"></view>
+          <view class="stone stone-2"></view>
+          <view class="stone stone-3"></view>
+        </view>
+        <text class="empty-title">还没有记录</text>
+        <text class="empty-text">下一次规律，从上面那颗按钮开始。</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="state-box" wx:elif="{{loading}}">
+    <text class="loading-text">正在打开今天的记录…</text>
+  </view>
+
+  <view class="state-box" wx:else>
+    <text class="empty-title">暂时没有连上</text>
+    <text class="empty-text">{{loadError || '请稍后再试'}}</text>
+    <button class="primary retry-btn" bindtap="reload">重试</button>
+  </view>
+</view>
