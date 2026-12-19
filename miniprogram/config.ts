@@ -15,7 +15,7 @@ function decodeHost(): string {
   return result;
 }
 
-export const API_BASE = decodeHost();
-// export const API_BASE = 'http://localhost:8080';
+// export const API_BASE = decodeHost();
+export const API_BASE = 'http://localhost:8080';
 
 export const REQUEST_TIMEOUT = 10000;
