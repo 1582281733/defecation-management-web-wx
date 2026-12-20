@@ -25,6 +25,31 @@ let limitMs = 0;
 let autoRefreshAt = 0;
 let acting = false;
 
+function recordIdOf(event: WechatMiniprogram.TouchEvent): number {
+  const id = Number(event.currentTarget.dataset.id);
+  if (!isFinite(id) || id <= 0) {
+    return 0;
+  }
+  return id;
+}
+
+function confirmDelete(): Promise<boolean> {
+  return new Promise((resolve) => {
+    wx.showModal({
+      title: '删除这条记录',
+      content: '删除后无法恢复，相关便后提醒也会一起去掉。',
+      confirmText: '删除',
+      confirmColor: '#c4472a',
+      success: (result) => {
+        resolve(result.confirm);
+      },
+      fail: () => {
+        resolve(false);
+      },
+    });
+  });
+}
+
 Page({
   data: {
     username: '朋友',
@@ -182,6 +207,34 @@ Page({
       await api<RecordItem>('/api/records/end', { method: 'POST' });
       await this.load(false);
       wx.showToast({ title: '已记下这次排便', icon: 'success' });
+    } catch (error) {
+      wx.showToast({ title: errorMessage(error), icon: 'none' });
+    } finally {
+      acting = false;
+    }
+  },
+
+  async onDelete(event: WechatMiniprogram.TouchEvent) {
+    const id = recordIdOf(event);
+    if (!id || acting) {
+      return;
+    }
+    const confirmed = await confirmDelete();
+    if (!confirmed) {
+      return;
+    }
+    await this.deleteRecord(id);
+  },
+
+  async deleteRecord(id: number) {
+    if (acting) {
+      return;
+    }
+    acting = true;
+    try {
+      await api<void>('/api/records/' + id, { method: 'DELETE' });
+      await this.load(false);
+      wx.showToast({ title: '已删除这条记录', icon: 'success' });
     } catch (error) {
       wx.showToast({ title: errorMessage(error), icon: 'none' });
     } finally {

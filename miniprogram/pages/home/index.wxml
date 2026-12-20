@@ -57,6 +57,7 @@
               <text class="duration">{{record.durationText}}</text>
               <text class="badge {{record.auto ? 'auto' : ''}}">{{record.auto ? '自动结束' : '已完成'}}</text>
             </view>
+            <view class="record-delete" data-id="{{record.id}}" catchtap="onDelete">删除</view>
           </view>
         </view>
       </block>
